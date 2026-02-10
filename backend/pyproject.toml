@@ -1,0 +1,30 @@
+[project]
+name = "kd-backend"
+version = "0.1.0"
+description = "KD: Emotionally-Aware AI Companion backend"
+authors = [{ name = "Harsh" }]
+requires-python = ">=3.10"
+dependencies = [
+  "fastapi~=0.115",
+  "uvicorn[standard]~=0.30",
+  "pydantic~=2.9",
+  "python-dotenv~=1.0",
+  "httpx~=0.27",
+  "schedule~=1.2",
+  "nltk~=3.9",
+  "textblob~=0.18",
+  "scikit-learn~=1.5",
+]
+
+[project.optional-dependencies]
+vector = ["chromadb~=0.5", "numpy~=1.26"]
+openai = ["openai~=1.47"]
+whisper = ["openai-whisper @ git+https://github.com/openai/whisper.git"]
+
+'tool.pdm' = {}
+
+[tool.uvicorn]
+app = "app.main:app"
+host = "127.0.0.1"
+port = 8000
+reload = true
